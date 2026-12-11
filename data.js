@@ -1,5 +1,5 @@
 'use strict';
-// FAIL DATA PORTAL SRK. Ubah fail ini sahaja untuk jadual suku baharu.
+// FAIL DATA PORTAL SRK. Ubah fail ini sahaja untuk setiap keluaran jadual baharu.
 // Semua tarikh dalam format YYYY-MM-DD; tarikh mula dan tamat termasuk dalam jadual.
 // Kod staf mesti sepadan dengan STAFF. Jangan ulang tarikh dalam dua julat.
 // Jika staf tidak lagi bertugas, tambah active:false (rekod lama masih boleh dipaparkan).
@@ -11,25 +11,19 @@ const STAFF={
   areena:{phone:'018-7769864',name:'Cik Areena',bg:'#d5efdc',fg:'#25613e'}
 };
 
-// S1 = Jan–Mac, S2 = Apr–Jun, S3 = Jul–Sep, S4 = Okt–Dis.
-// Tambah objek suku baharu dengan menyalin struktur di bawah.
-const QUARTERS = {
-  '2026-Q3': {
+// Setiap keluaran mengandungi 3 bulan kalendar berturut-turut, mengikut jadual rasmi.
+// firstMonth: bulan pertama dalam paparan 3 Bulan (YYYY-MM).
+// start/end: liputan tarikh sebenar, termasuk minggu awal/akhir jika ada.
+// Kod keluaran bebas; gunakan kod unik. Jangan pecah pada sempadan tahun/suku.
+const RELEASES = {
+  '2026-10': {
+    firstMonth: '2026-10',
+    start: '2026-09-25',
+    end: '2026-12-31',
     issued: '2026-09-21',
     defaultActivity: 'Sesi kuliah',
     duties: [
-      ['2026-09-25','2026-09-30','haqim']
-    ],
-    activities: [
-      ['2026-09-25','2026-09-26','Pendaftaran pelajar lama']
-    ],
-    holidays: []
-  },
-  '2026-Q4': {
-    issued: '2026-09-21',
-    defaultActivity: 'Sesi kuliah',
-    duties: [
-      ['2026-10-01','2026-10-01','haqim'],
+      ['2026-09-25','2026-10-01','haqim'],
       ['2026-10-02','2026-10-08','rosliza'],
       ['2026-10-09','2026-10-15','ahmad'],
       ['2026-10-16','2026-10-22','aziera'],
@@ -45,19 +39,14 @@ const QUARTERS = {
       ['2026-12-25','2026-12-31','aziera']
     ],
     activities: [
+      ['2026-09-25','2026-09-26','Pendaftaran pelajar lama'],
       ['2026-11-08','2026-11-08','Deepavali'],
       ['2026-12-21','2026-12-27','Mid-term break']
     ],
     holidays: ['2026-11-08']
   },
-  // TEMPLAT: buang tanda komen dan isi selepas jadual baharu disahkan.
-  // '2027-Q1': {
-  //   issued: '',
-  //   defaultActivity: 'Sesi kuliah',
-  //   duties: [ ],
-  //   activities: [ ],
-  //   holidays: [ ]
-  // },
+  // Salin blok di atas untuk keluaran baharu; isi tarikh dan giliran rasmi.
+  // firstMonth boleh bermula pada mana-mana bulan, termasuk merentasi tahun.
 };
 
 // Direktori awam. Nombor telefon SRK diambil terus daripada STAFF di atas.

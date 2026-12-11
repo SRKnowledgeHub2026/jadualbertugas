@@ -1,5 +1,5 @@
 PORTAL SRK UiTM CAWANGAN KEDAH
-Panduan pemasangan dan kemas kini suku tahun
+Panduan pemasangan dan kemas kini keluaran jadual
 
 1. PEMASANGAN
 Ekstrak ZIP. Muat naik LIMA fail berikut ke folder web yang sama (contoh: public_html):
@@ -13,38 +13,42 @@ Buka URL domain/folder hosting. index.html lazimnya dibuka secara automatik.
 Portal statik ini tidak memerlukan pangkalan data, PHP atau pemasangan perisian pelayan.
 Pastikan hosting menyokong HTML/CSS/JS. Semak kebenaran staf sebelum penerbitan nombor telefon.
 
-2. KEMAS KINI SUKU TAHUN
-S1/Q1: Januari–Mac; S2/Q2: April–Jun; S3/Q3: Julai–September; S4/Q4: Oktober–Disember.
-Buat salinan data.js sebelum mengubah. Buka dengan editor teks biasa (contoh VS Code atau Notepad).
-Cari const QUARTERS. Tambah objek suku baharu; jangan padam suku lama jika mahu arkib.
-Terdapat templat 2027-Q1 dalam komen di data.js. Contoh struktur (tarikh dan giliran hanya ilustrasi, JANGAN terbit tanpa pengesahan):
+2. KEMAS KINI SETIAP KELUARAN JADUAL
+Jadual mengikut tempoh sebenar semester, bukan suku tahun kalendar.
+Setiap keluaran memaparkan tiga bulan berturut-turut dalam paparan 3 Bulan.
+Buat salinan data.js. Buka dengan editor teks biasa. Cari const RELEASES.
+Salin blok keluaran sedia ada dan beri kod unik; kekalkan blok lama untuk arkib.
+Contoh format SAHAJA (bukan jadual rasmi; jangan terbitkan tanpa pengesahan):
 
-  '2027-Q1': {
-    issued: 'YYYY-MM-DD',
+  '2027-02': {
+    firstMonth: '2027-02', // paparan Februari, Mac, April 2027
+    start: '2027-02-01',  // tarikh liputan sebenar
+    end: '2027-04-30',
+    issued: '2027-01-25', // tarikh keluaran sebenar
     defaultActivity: 'Sesi kuliah',
     duties: [
-      ['2027-01-01','2027-01-07','areena'],
-      ['2027-01-08','2027-01-14','haqim']
+      // Masukkan julat dan kod staf sebenar di sini
     ],
-    activities: [
-      ['2027-01-01','2027-01-01','Nama aktiviti sebenar']
-    ],
+    activities: [],
     holidays: []
   },
 
-Gunakan tarikh keluaran sebenar. Semua tarikh YYYY-MM-DD, termasuk tarikh mula dan tamat.
-Satu baris duties mewakili julat bertugas seorang SRK. Isi semua julat yang disahkan.
-Kod sedia ada: areena, aziera, haqim, rosliza, ahmad. Kod merujuk STAFF.
-Pecahkan julat yang merentasi sempadan suku kepada dua baris dalam dua objek suku.
-Jangan benarkan dua staf bertindih pada tarikh yang sama. Tarikh tiada rekod tidak diisi automatik.
-Masukkan semua cuti umum yang disahkan dalam holidays, contohnya ['YYYY-MM-DD','YYYY-MM-DD'].
-Masukkan aktiviti berbeza dalam activities; aktiviti lain menggunakan defaultActivity.
-Waktu bertugas dijana berdasarkan hari dan senarai cuti umum; cuti semester tidak dianggap cuti umum.
-Suku baharu muncul secara automatik dalam penapis apabila ditambah. Portal menggunakan tarikh Malaysia.
-Jika hari ini belum mempunyai rekod, portal memaparkan tiada rekod, bukan SRK terakhir yang bertugas.
-Simpan data.js sebagai UTF-8 dan muat naik menggantikan data.js lama. Fail lain tidak perlu diubah.
-Buka laman semula / buat hard refresh jika versi lama masih muncul kerana cache pelayar/hosting.
-Semak semua paparan, beberapa tarikh sempadan, cuti umum dan cetakan sebelum menghebahkan jadual.
+firstMonth menentukan tiga bulan kalendar yang dipaparkan bersama.
+start/end menentukan liputan sebenar, termasuk minggu tambahan jika ada.
+Tarikh tambahan di luar tiga bulan utama boleh dilihat melalui paparan lain.
+Semua tarikh YYYY-MM-DD, kecuali firstMonth (YYYY-MM).
+Satu baris duties: ['tarikh-mula','tarikh-tamat','kod-staf'], kedua-dua tarikh termasuk.
+Kod staf: areena, aziera, haqim, rosliza, ahmad; rujuk STAFF.
+Jangan bertindih tarikh antara keluaran. Tidak perlu pecah julat pada sempadan tahun.
+Isi cuti umum yang disahkan dalam holidays dan aktiviti khas dalam activities.
+Tarikh tanpa rekod tidak diisi secara automatik. Penapis tempoh dikemas kini sendiri.
+Paparan harian menggunakan tarikh Malaysia. Butang 3 Bulan memaparkan satu keluaran
+penuh; pilihan tarikh dinyahaktif dalam paparan ini kerana ia menunjukkan keseluruhan tempoh.
+Butang kiri/kanan dalam paparan 3 Bulan bertukar antara keluaran yang tersedia.
+Pada komputer tiga bulan bersebelahan; pada telefon ketiga-tiga bulan pada halaman sama.
+Cetak / PDF untuk paparan 3 Bulan menyusun tiga bulan bersebelahan.
+Simpan data.js sebagai UTF-8 dan muat naik menggantikan fail lama. Fail lain tidak perlu diubah.
+Buat hard refresh jika cache masih menunjukkan versi lama. Semak tarikh, aktiviti dan cetakan.
 
 3. DIREKTORI
 Maklumat SRK dalam STAFF; telefon dikongsi secara automatik antara jadual dan direktori.
@@ -56,7 +60,7 @@ Pautan laporan boleh diubah dalam index.html jika borang bertukar.
 
 4. MAKLUMAT SEMASA
 Data asal: 25 September hingga 31 Disember 2026 (98 hari).
-Suku 3 hanya mempunyai rekod 25–30 September; Suku 4 lengkap 1 Oktober–31 Disember.
+Satu keluaran Oktober–Disember 2026. Rekod 25–30 September ialah tarikh tambahan dalam keluaran yang sama; kekal boleh dilihat dalam paparan harian, mingguan dan bulanan.
 Tiada jadual 2027 direka atau diterbitkan dalam pakej ini.
 Cuti umum direkod mengikut sumber asal (Deepavali 8 November); tambah cuti lain yang disahkan jika perlu.
 Portal belum diterbitkan ke hosting. Uji pautan selepas dimuat naik.
