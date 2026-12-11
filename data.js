@@ -38,6 +38,12 @@ const RELEASES = {
       ['2026-12-18','2026-12-24','ahmad'],
       ['2026-12-25','2026-12-31','aziera']
     ],
+    // Pertukaran rasmi: ['tarikh-mula','tarikh-tamat','kod-staf-pengganti'].
+    // Gunakan tarikh sama untuk pertukaran sehari. Jangan ubah duties asal.
+    changes: [
+             ['2026-12-18','2026-12-24', 'aziera'],
+	     ['2026-12-25','2026-12-31', 'ahmad']
+    ],
     activities: [
       ['2026-09-25','2026-09-26','Pendaftaran pelajar lama'],
       ['2026-11-08','2026-11-08','Deepavali'],
@@ -61,6 +67,9 @@ const RELEASES = {
       ['2027-02-05','2027-02-11','haqim'],
       ['2027-02-12','2027-02-14','rosliza']
     ],
+    // Pertukaran rasmi: ['tarikh-mula','tarikh-tamat','kod-staf-pengganti'].
+    // Gunakan tarikh sama untuk pertukaran sehari. Jangan ubah duties asal.
+    changes: [],
     activities: [
       ['2027-01-06','2027-01-06','Israk Mikraj'],
       ['2027-02-08','2027-02-08','Awal Ramadan'],
