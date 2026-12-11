@@ -1,0 +1,88 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const DOW=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+const SHORT=['Jum','Sab','Ahd','Isn','Sel','Rab','Kha'];
+const MONTHS=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+const toDate=k=>new Date(k+'T12:00:00Z');
+const key=d=>d.toISOString().slice(0,10);
+const add=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x};
+const makeDate=(y,m,d=1)=>new Date(Date.UTC(y,m,d,12));
+const monthStart=d=>makeDate(d.getUTCFullYear(),d.getUTCMonth());
+const monthEnd=d=>makeDate(d.getUTCFullYear(),d.getUTCMonth()+1,0);
+const weekStart=d=>add(d,-((d.getUTCDay()+2)%7));
+const quarterStart=d=>makeDate(d.getUTCFullYear(),Math.floor(d.getUTCMonth()/3)*3);
+const quarterEnd=d=>makeDate(d.getUTCFullYear(),Math.floor(d.getUTCMonth()/3)*3+3,0);
+const fmt=d=>`${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+const fmtShort=d=>`${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+const monthLabel=d=>`${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+const staffStyle=s=>`--staff-bg:${s.bg};--staff-fg:${s.fg}`;
+function phoneLink(s){const [prefix,number]=s.phone.split('-');return `<a class="phone-link" href="tel:+60${s.phone.replace(/[^0-9]/g,'').slice(1)}" aria-label="Hubungi ${s.name} di ${s.phone}">${prefix}-<wbr>${number}</a>`}
+function person(staff,calendarMode=false){const s=STAFF[staff];const space=s.name.indexOf(" ");const display=calendarMode?`<span class="calendar-name"><span class="salutation">${s.name.slice(0,space)}</span> <span class="given-name">${s.name.slice(space+1)}</span></span>`:s.name;return `<span class="staff-contact"><span class="person" style="${staffStyle(s)}" title="${s.name}">${display}</span>${calendarMode?'':phoneLink(s)}</span>`}
+const dailyIcons={person:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>',phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.8 3.5a2 2 0 0 1-.6 2.1L8 10.6a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.6l3.5.8a2 2 0 0 1 1.7 2Z"/></svg>',calendar:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+function renderDirectory(){const cat=$('dirCategory').value;const results=$('directoryResults');results.hidden=!cat;$('dirCount').textContent='';if(!cat){results.innerHTML='';return;}const matches=CONTACTS.filter(c=>cat==='all'||c.category===cat);$('dirCount').textContent=`${matches.length} hasil`;const contactCard=c=>`<article class="contact-card"><span class="contact-avatar" style="${c.bg?staffStyle(c):''}">${c.category==='emergency'?dailyIcons.phone:dailyIcons.person}</span><div class="contact-info"><h4>${c.name}</h4>${c.role?`<p>${c.role}</p>`:''}${c.phones.map(p=>`<a class="contact-phone" href="tel:+60${p.replace(/\D/g,'').slice(1)}">${p}</a>`).join('')}</div></article>`;$('directoryResults').innerHTML=matches.length?DIRECTORY_GROUPS.map(([k,label])=>{const group=matches.filter(c=>c.category===k);return group.length?`<section class="dir-group"><h3>${label}</h3><div class="contact-grid">${group.map(contactCard).join('')}</div></section>`:''}).join(''):'<div class="empty-directory">Tiada padanan ditemui. Pilih kategori lain.</div>'}
+if($('dirCategory')) $('dirCategory').addEventListener('change',renderDirectory);
+
+const quarterId=d=>`${d.getUTCFullYear()}-Q${Math.floor(d.getUTCMonth()/3)+1}`;
+const quarterDate=id=>makeDate(Number(id.slice(0,4)),(Number(id.slice(-1))-1)*3);
+function malaysiaToday(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const obj=Object.fromEntries(p.map(x=>[x.type,x.value]));return `${obj.year}-${obj.month}-${obj.day}`}
+function initRoster(){
+let today=malaysiaToday(), selected=today, view='daily';
+const roster={}, PUBLIC_HOLIDAYS=new Set();
+const errors=[], seen=new Set();
+function validDate(k){return typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k)&&Number.isFinite(+toDate(k))&&key(toDate(k))===k;}
+for(const [id,q] of Object.entries(QUARTERS)){
+ if(!/^\d{4}-Q[1-4]$/.test(id)){errors.push(`Kod suku tidak sah: ${id}`);continue;}
+ const within=k=>validDate(k)&&quarterId(toDate(k))===id;
+ for(const h of q.holidays||[]){if(within(h))PUBLIC_HOLIDAYS.add(h);else errors.push(`Tarikh cuti tidak sah: ${h}`);}
+ for(const [start,end,staff] of q.duties||[]){
+   if(!within(start)||!within(end)||start>end||!Object.hasOwn(STAFF,staff)){errors.push(`Julat / kod staf tidak sah: ${start} – ${end} (${staff})`);continue;}
+   for(let d=toDate(start);key(d)<=end;d=add(d,1)){const k=key(d);if(seen.has(k)){errors.push(`Pertindihan tarikh: ${k}`);delete roster[k];continue;} seen.add(k);roster[k]={staff,activity:(q.activities||[]).find(r=>k>=r[0]&&k<=r[1])?.[2]||q.defaultActivity||'Tiada catatan'};}
+ }
+}
+const ids=()=>[...new Set([...Object.keys(QUARTERS).filter(id=>/^\d{4}-Q[1-4]$/.test(id)),quarterId(toDate(today)),quarterId(toDate(selected))])].sort();
+let minKey,maxKey;
+function bounds(){const a=ids();minKey=key(quarterDate(a[0]));maxKey=key(quarterEnd(quarterDate(a.at(-1))));$('dateInput').min=minKey;$('dateInput').max=maxKey;}
+bounds();
+const clamp=k=>k<minKey?minKey:k>maxKey?maxKey:k;
+function syncQuarter(start,end){
+ const id=quarterId(toDate(selected));const select=$('quarterSelect');
+ select.replaceChildren(...ids().map(i=>{const d=quarterDate(i),o=document.createElement('option');o.value=i;o.textContent=`Suku ${i.slice(-1)} · ${MONTHS[d.getUTCMonth()]}–${MONTHS[d.getUTCMonth()+2]} ${d.getUTCFullYear()}${Object.keys(roster).some(k=>quarterId(toDate(k))===i)?'':' (belum tersedia)'}`;return o;}));select.value=id;
+ const keys=Object.keys(roster).filter(k=>quarterId(toDate(k))===id).sort();
+ $('coverage').textContent=keys.length?`Rekod: ${fmtShort(toDate(keys[0]))} – ${fmt(toDate(keys.at(-1)))}`:'Jadual suku ini belum tersedia';
+ const issue=[...new Set(Object.keys(roster).filter(k=>k>=key(start)&&k<=key(end)).map(k=>QUARTERS[quarterId(toDate(k))]?.issued).filter(validDate))].sort();
+ $('printIssued').textContent='UiTM Cawangan Kedah'+(issue.length?' · Tarikh keluaran: '+issue.map(k=>fmt(toDate(k))).join(' / '):'');
+ $('dataNotice').textContent=errors.length?'Terdapat ralat data jadual. Sila rujuk pengurusan kolej.':(keys.length?'':'Jadual suku tahun ini belum diterbitkan. Sila rujuk pengurusan kolej.');
+ if(errors.length)console.warn(errors);
+}
+function range(d){if(view==='daily')return [d,d];if(view==='weekly')return [weekStart(d),add(weekStart(d),6)];if(view==='monthly')return [monthStart(d),monthEnd(d)];return [quarterStart(d),quarterEnd(d)]}
+// Public holidays explicitly identified in the supplied roster. Add confirmed dates here for future rosters.
+
+function dutyHours(d){
+ const dow=d.getUTCDay(), holiday=PUBLIC_HOLIDAYS.has(key(d));
+ if(holiday||dow===5||dow===6)return {pending:false,full:'Sepanjang hari',short:'Sepanjang hari'};
+ const start=dow===4?'3.31':'5.01';
+ return {pending:false,full:`${start} petang – 7.59 pagi keesokan harinya`,short:`${start} ptg – 7.59 pg (esok)`};
+}
+function activityBlock(d,r,compact=false){if(!r)return '—';const h=dutyHours(d);return `<div class="activity-block"><span class="activity-label">${r.activity}</span><span class="shift-time${h.pending?' pending':''}">${compact?h.short:h.full}</span></div>`}
+
+function displayToday(){today=malaysiaToday();bounds();$('reset').disabled=false;}
+const dailyIcons={person:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>',phone:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.8 3.5a2 2 0 0 1-.6 2.1L8 10.6a16 16 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 2.1-.6l3.5.8a2 2 0 0 1 1.7 2Z"/></svg>',calendar:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',clock:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'};
+function daily(d){const k=key(d),r=roster[k],s=r?STAFF[r.staff]:null;return `<div class="daily"><div class="daily-top"><div class="day">${DOW[d.getUTCDay()]}${k===today?'<span class="current-marker">Hari ini</span>':''}</div><span class="date-number">${String(d.getUTCDate()).padStart(2,'0')}</span><span class="date-month">${monthLabel(d)}</span></div><div class="daily-details"><div class="detail-section"><span class="detail-label">${dailyIcons.person} SRK bertugas</span>${s?`<div class="daily-staff-name" style="${staffStyle(s)}"><span class="staff-avatar">${dailyIcons.person}</span><span>${s.name}</span></div><a class="call-action" href="tel:+60${s.phone.replace(/[^0-9]/g,'').slice(1)}" aria-label="Hubungi ${s.name} di ${s.phone}">${dailyIcons.phone}${s.phone}</a><span class="call-hint">Tekan nombor untuk membuat panggilan</span>`:'<p>Tiada rekod</p>'}</div><div class="detail-section"><span class="detail-label">${dailyIcons.calendar} Aktiviti / catatan</span>${r?`<div class="daily-activity">${r.activity}</div><div class="daily-shift">${dailyIcons.clock}<div><span class="shift-label">Waktu bertugas</span>${dutyHours(d).full}</div></div>`:'<p>Jadual belum tersedia</p>'}</div></div></div>`}
+
+function weekly(start){let rows='';for(let i=0;i<7;i++){const d=add(start,i),k=key(d),r=roster[k];rows+=`<tr class="${k===today?'is-today':''}"><td><strong>${fmtShort(d)}</strong>${k===today?'<span class="current-marker">Hari ini</span>':''}</td><td>${DOW[d.getUTCDay()]}</td><td>${activityBlock(d,r)}</td><td>${r?person(r.staff):'<span class="muted">Tiada rekod</span>'}</td></tr>`}return `<table class="week-table"><thead><tr><th scope="col">Tarikh</th><th scope="col">Hari</th><th scope="col">Aktiviti / catatan</th><th scope="col">SRK bertugas</th></tr></thead><tbody>${rows}</tbody></table>`}
+function calendar(d){const start=monthStart(d),end=monthEnd(d),offset=(start.getUTCDay()+2)%7;let html=SHORT.map(s=>`<div class="weekday">${s}</div>`).join('');for(let i=0;i<offset;i++)html+='<div class="calendar-cell blank" aria-hidden="true"></div>';for(let i=1;i<=end.getUTCDate();i++){const day=makeDate(d.getUTCFullYear(),d.getUTCMonth(),i),k=key(day),r=roster[k];html+=`<div class="calendar-cell ${k===today?'is-today':''} ${r?'':'no-record'}" aria-label="${fmt(day)}: ${r?STAFF[r.staff].name:'Tiada rekod'}"><span class="daynum">${i}</span>${r?person(r.staff,true):'<div class="no-data">—</div>'}</div>`}const fill=(7-(offset+end.getUTCDate())%7)%7;for(let i=0;i<fill;i++)html+='<div class="calendar-cell blank" aria-hidden="true"></div>';return `<div class="month-grid">${html}</div>`}
+function render(){const d=toDate(selected),[start,end]=range(d);$('dateInput').value=selected; syncQuarter(start,end);document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));const titles={daily:"Jadual harian",weekly:`${start.getUTCMonth()===end.getUTCMonth()?start.getUTCDate():fmtShort(start)} – ${fmt(end)}`,monthly:monthLabel(d),quarterly:`Suku ${Math.floor(d.getUTCMonth()/3)+1} · ${MONTHS[start.getUTCMonth()]} – ${MONTHS[end.getUTCMonth()]} ${d.getUTCFullYear()}`};$('viewTitle').textContent=titles[view];const recorded=Object.keys(roster).filter(k=>k>=key(start)&&k<=key(end)).length;const total=Math.round((end-start)/86400000)+1;$('viewSubtitle').textContent=view==='daily'?'':`${recorded} daripada ${total} hari mempunyai rekod jadual${view==='weekly'?' · Jumaat – Khamis':''}`;if(view==='daily')$('viewContent').innerHTML=daily(d);else if(view==='weekly')$('viewContent').innerHTML=weekly(start);else if(view==='monthly')$('viewContent').innerHTML=calendar(d);else $('viewContent').innerHTML=`<div class="quarter-grid">${[0,1,2].map(i=>{const m=makeDate(start.getUTCFullYear(),start.getUTCMonth()+i);return `<section class="quarter-month"><h3>${monthLabel(m)}</h3>${calendar(m)}</section>`}).join('')}</div>`;$('prev').disabled=key(start)<=minKey;$('next').disabled=key(end)>=maxKey;$('legend').hidden=view==='daily';$('legend').innerHTML='<span class="legend-title">Petunjuk:</span>'+Object.entries(STAFF).filter(([id])=>Object.entries(roster).some(([k,r])=>k>=key(start)&&k<=key(end)&&r.staff===id)).map(([,s])=>`<span class="legend-item"><span class="swatch" style="${staffStyle(s)}"></span>${s.name}</span>`).join('')+(view==='monthly'||view==='quarterly'?'<span class="legend-item">— Tiada rekod</span>':'')}
+function navigate(n){const d=toDate(selected),[start]=range(d);let target;if(view==='daily')target=add(d,n);else if(view==='weekly')target=add(start,n*7);else target=makeDate(start.getUTCFullYear(),start.getUTCMonth()+n*(view==='quarterly'?3:1));selected=clamp(key(target));render()}
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{view=b.dataset.view;render()}));
+$('dateInput').addEventListener('change',e=>{if(e.target.value){selected=clamp(e.target.value);render()}});
+$('quarterSelect').addEventListener('change',e=>{const id=e.target.value;const dates=Object.keys(roster).filter(k=>quarterId(toDate(k))===id).sort();selected=quarterId(toDate(today))===id?today:(dates[0]||key(quarterDate(id)));view='quarterly';render();});
+$('prev').addEventListener('click',()=>navigate(-1));$('next').addEventListener('click',()=>navigate(1));
+$('reset').addEventListener('click',()=>{displayToday();selected=today;bounds();view='daily';render()});
+$('printBtn').addEventListener('click',()=>window.print());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){displayToday();render()}});
+setInterval(()=>{if(malaysiaToday()!==today){displayToday();render()}},60000);
+displayToday();render();
+}
+if($('rosterPage')) initRoster();
+if($('homePage')) renderDirectory();

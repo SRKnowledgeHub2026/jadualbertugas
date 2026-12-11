@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>Jadual Bertugas SRK | UiTM Cawangan Kedah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner"><div class="brand-mark" aria-hidden="true">SRK</div><div><div class="eyebrow">UiTM Cawangan Kedah</div><h1>Portal Staf Residen Kolej</h1></div><div class="header-note">Kolej Kediaman<br>Direktori &amp; jadual bertugas</div></div></header>
+<nav class="portal-nav no-print" aria-label="Navigasi portal"><div class="portal-nav-inner"><a href="index.html" id="navHome">Halaman utama</a><a href="jadual.html" id="navRoster" aria-current="page">Jadual bertugas</a></div></nav><main class="shell">
+<div id="rosterPage" class="portal-page"><div class="print-only print-header"><h1>Jadual Bertugas Staf Residen Kolej (SRK)</h1><p id="printIssued">UiTM Cawangan Kedah</p></div>
+<div class="intro"><div><h2>Jadual bertugas SRK</h2><p class="muted">Pilih tarikh dan jenis paparan untuk menyemak jadual.</p></div><p class="period-status" id="coverage"></p></div><section class="panel" aria-label="Jadual bertugas">
+<div class="controls"><div><label class="control-label" for="quarterSelect">Tahun / suku tahun</label><select class="input" id="quarterSelect"></select></div><div><span class="control-label" id="viewLabel">Paparan</span><div class="tabs" role="group" aria-labelledby="viewLabel"><button class="tab" data-view="daily" aria-pressed="false">Harian</button><button class="tab" data-view="weekly" aria-pressed="true">Mingguan</button><button class="tab" data-view="monthly" aria-pressed="false">Bulanan</button><button class="tab" data-view="quarterly" aria-pressed="false">Suku tahun</button></div></div><div><label for="dateInput" class="control-label">Pilih tarikh</label><input type="date" class="input" id="dateInput" ></div><button class="print-btn" id="printBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg> Cetak / PDF</button></div>
+<div class="view-head"><div><h2 id="viewTitle" aria-live="polite"></h2><p id="viewSubtitle"></p></div><div class="nav"><button class="nav-btn" id="prev" aria-label="Tempoh sebelumnya">‹</button><button class="outline" id="reset">Hari ini</button><button class="nav-btn" id="next" aria-label="Tempoh seterusnya">›</button></div></div>
+<div class="data-notice" id="dataNotice" role="status"></div><div id="viewContent" class="view-content"></div><div class="legend" id="legend"></div>
+</section>
+<section class="duty-notes roster-print-notes" aria-labelledby="rosterDutyNotesHeading">
+<div class="notes-heading"><span class="notes-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h2 id="rosterDutyNotesHeading">Waktu Bertugas Staf Residen Kolej</h2><p>Rujukan waktu bertugas mengikut hari</p></div></div>
+<dl class="duty-hours">
+<div><dt>Ahad – Rabu</dt><dd><strong>5.01 petang – 7.59 pagi</strong><span>Keesokan harinya</span></dd></div>
+<div><dt>Khamis</dt><dd><strong>3.31 petang – 7.59 pagi</strong><span>Keesokan harinya</span></dd></div>
+<div><dt>Jumaat, Sabtu dan Cuti Umum</dt><dd><strong>Sepanjang hari</strong></dd></div>
+</dl></section>
+<div class="footnote"><p>Jadual tertakluk kepada perubahan oleh pihak pengurusan kolej.</p></div>
+</div></main><footer>Staf Residen Kolej (SRK) · UiTM Cawangan Kedah</footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

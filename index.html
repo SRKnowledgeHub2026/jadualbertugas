@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14213d">
+<title>Portal SRK | UiTM Cawangan Kedah</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="header-inner"><div class="brand-mark" aria-hidden="true">SRK</div><div><div class="eyebrow">UiTM Cawangan Kedah</div><h1>Portal Staf Residen Kolej</h1></div><div class="header-note">Kolej Kediaman<br>Direktori &amp; jadual bertugas</div></div></header>
+<nav class="portal-nav no-print" aria-label="Navigasi portal"><div class="portal-nav-inner"><a href="index.html" id="navHome" aria-current="page">Halaman utama</a><a href="jadual.html" id="navRoster">Jadual bertugas</a></div></nav><main class="shell">
+<div id="homePage" class="portal-page">
+<section class="welcome-hero"><div class="welcome-copy"><div class="eyebrow">PORTAL KOLEJ KEDIAMAN</div><h2>Selamat datang!</h2><p>Semak direktori staf, talian penting dan jadual bertugas SRK dengan mudah. Semoga portal ini memudahkan urusan anda sepanjang berada di kolej kediaman.</p><a class="hero-action" href="jadual.html">Lihat jadual bertugas <span aria-hidden="true">→</span></a></div><div class="hero-decoration" aria-hidden="true"><svg viewBox="0 0 180 150" fill="none" stroke="currentColor" stroke-width="2"><rect x="21" y="24" width="122" height="102" rx="12"/><path d="M21 54h122M49 15v20M114 15v20"/><path d="M45 73h12m15 0h12m15 0h12M45 92h12m15 0h12m15 0h12"/><circle cx="132" cy="109" r="28" fill="#14213d"/><path d="m119 109 9 9 16-18" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>
+<section class="panel directory" aria-labelledby="dirHeading"><div class="dir-heading"><div><h2 id="dirHeading">Direktori awam</h2><p class="muted">Pilih kategori untuk melihat nama dan nombor telefon.</p></div><span class="dir-count" id="dirCount" aria-live="polite"></span></div><div class="dir-controls"><div><label for="dirCategory" class="control-label">Kategori</label><select id="dirCategory" class="input"><option value="" selected>Pilih kategori</option><option value="srk">Staf Residen Kolej (SRK)</option><option value="srnr">Staf Residen Non-Resident (SRNR)</option><option value="pjp">Pegawai-pegawai penting</option><option value="emergency">Talian penting</option><option value="all">Semua kategori</option></select></div></div><div id="directoryResults" aria-live="polite" hidden></div></section>
+
+<section class="form-link-card no-print" aria-labelledby="formHeading"><div><h2 id="formHeading">Laporan Bertugas SRK</h2><p>Akses borang laporan bertugas Staf Residen Kolej.</p></div><a class="form-link" href="https://forms.gle/oWT2dsapCdrJjc1Y7" target="_blank" rel="noopener noreferrer">Isi Laporan Bertugas <span aria-hidden="true">↗</span></a></section>
+<section class="duty-notes" aria-labelledby="dutyNotesHeading">
+<div class="notes-heading"><span class="notes-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><h2 id="dutyNotesHeading">Waktu Bertugas Staf Residen Kolej</h2><p>Rujukan waktu bertugas mengikut hari</p></div></div>
+<dl class="duty-hours">
+<div><dt>Ahad – Rabu</dt><dd><strong>5.01 petang – 7.59 pagi</strong><span>Keesokan harinya</span></dd></div>
+<div><dt>Khamis</dt><dd><strong>3.31 petang – 7.59 pagi</strong><span>Keesokan harinya</span></dd></div>
+<div><dt>Jumaat, Sabtu dan Cuti Umum</dt><dd><strong>Sepanjang hari</strong></dd></div>
+</dl></section>
+</div></main><footer>Staf Residen Kolej (SRK) · UiTM Cawangan Kedah</footer>
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
