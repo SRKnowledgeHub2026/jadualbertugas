@@ -16,12 +16,42 @@ const STAFF={
 // start/end: liputan tarikh sebenar, termasuk minggu awal/akhir jika ada.
 // Kod keluaran bebas; gunakan kod unik. Jangan pecah pada sempadan tahun/suku.
 const RELEASES = {
+  '2026-10': {
+    firstMonth: '2026-10',
+    start: '2026-09-25',
+    end: '2026-12-31',
+    issued: '2026-09-21',
+    defaultActivity: 'Sesi kuliah',
+    duties: [
+      ['2026-09-25','2026-10-01','haqim'],
+      ['2026-10-02','2026-10-08','rosliza'],
+      ['2026-10-09','2026-10-15','ahmad'],
+      ['2026-10-16','2026-10-22','aziera'],
+      ['2026-10-23','2026-10-29','areena'],
+      ['2026-10-30','2026-11-05','haqim'],
+      ['2026-11-06','2026-11-12','rosliza'],
+      ['2026-11-13','2026-11-19','ahmad'],
+      ['2026-11-20','2026-11-26','aziera'],
+      ['2026-11-27','2026-12-03','areena'],
+      ['2026-12-04','2026-12-10','haqim'],
+      ['2026-12-11','2026-12-17','rosliza'],
+      ['2026-12-18','2026-12-24','ahmad'],
+      ['2026-12-25','2026-12-31','aziera']
+    ],
+    activities: [
+      ['2026-09-25','2026-09-26','Pendaftaran pelajar lama'],
+      ['2026-11-08','2026-11-08','Deepavali'],
+      ['2026-12-21','2026-12-27','Mid-term break']
+    ],
+    holidays: ['2026-11-08']
+  },
+
   '2027-01': {
     firstMonth: '2027-01',
     start: '2027-01-01',
     end: '2027-02-14',
     issued: '2026-12-11',
-   defaultActivity: 'Tiada catatan',
+    defaultActivity: 'Tiada catatan',
     duties: [
       ['2027-01-01','2027-01-07','areena'],
       ['2027-01-08','2027-01-14','haqim'],
@@ -29,17 +59,16 @@ const RELEASES = {
       ['2027-01-22','2027-01-28','ahmad'],
       ['2027-01-29','2027-02-04','areena'],
       ['2027-02-05','2027-02-11','haqim'],
-      ['2027-02-12','2027-02-14','rosliza'],
-     
+      ['2027-02-12','2027-02-14','rosliza']
     ],
     activities: [
-      ['2027-01-10','2027-01-17','Cuti Ulangkaji'],
       ['2027-01-06','2027-01-06','Israk Mikraj'],
       ['2027-02-08','2027-02-08','Awal Ramadan'],
       ['2027-01-01','2027-01-09','Sesi kuliah'],
+      ['2027-01-10','2027-01-17','Cuti Ulangkaji'],
       ['2027-01-18','2027-02-14','Peperiksaan akhir']
     ],
-    holidays: ['2027-01-06', '2027-02-08']
+    holidays: ['2027-01-06','2027-02-08']
   },
   // Salin blok di atas untuk keluaran baharu; isi tarikh dan giliran rasmi.
   // firstMonth boleh bermula pada mana-mana bulan, termasuk merentasi tahun.
